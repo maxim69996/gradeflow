@@ -2,17 +2,16 @@ name: Build APK
 
 on:
   workflow_dispatch:
+  push:
+    branches: [ main ]
 
 jobs:
   build:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Check files and unzip
-        run: |
-          ls -la
-          unzip -o -q GradeFlow-source.zip
-          ls -la GradeFlow
+      - name: Unpack zip
+        run: unzip -o -q GradeFlow-source.zip
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
