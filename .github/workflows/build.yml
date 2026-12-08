@@ -13,11 +13,30 @@ jobs:
       - name: Checkout code
         uses: actions/checkout@v4
 
+      # Если ваши исходники лежат в архиве, этот шаг ОБЯЗАТЕЛЕН
+      - name: Unzip source
+        run: unzip -q GradleFlow-source.zip
+
       - name: Set up JDK
         uses: actions/setup-java@v4
         with:
           distribution: 'temurin'
           java-version: '17'
 
+      # Настройка Android SDK (обязательно для сборки APK)
+      - name: Setup Android SDK
+        uses: android-actions/setup-android@v3
+
       - name: Build with Gradle
-        run: ./gradlew assembleDebug
+        # Обратите внимание: используем chmod и запускаем из папки GradleFlow
+        run: |
+          cd GradleFlow
+          chmod +x gradlew
+          ./gradlew assembleDebug
+
+      # Сохранение готового APK, чтобы вы могли его скачать
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: GradleFlow-apk
+          path: GradleFlow/app/build/outputs/apk/debug/*.apk
