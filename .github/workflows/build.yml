@@ -8,21 +8,33 @@ on:
 jobs:
   build:
     runs-on: ubuntu-latest
+    env:
+      ANDROID_HOME: /usr/local/lib/android/sdk
+      ANDROID_SDK_ROOT: /usr/local/lib/android/sdk
     steps:
       - uses: actions/checkout@v4
+
       - name: Unpack zip
         run: unzip -o -q GradeFlow-source.zip
+
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
           java-version: 17
-      - uses: android-actions/setup-android@v3
+
+      - name: Accept SDK licenses
+        run: |
+          mkdir -p "$ANDROID_HOME/licenses"
+          yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --sdk_root="$ANDROID_HOME" --licenses || true
+
       - name: Build APK
         run: |
           chmod +x GradeFlow/gradlew
           cd GradeFlow
           ./gradlew --no-daemon assembleDebug
+
       - uses: actions/upload-artifact@v4
         with:
           name: GradeFlow-apk
           path: GradeFlow/app/build/outputs/apk/debug/*.apk
+
