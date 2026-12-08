@@ -8,10 +8,10 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Unpack zip
+      - name: Check files and unzip
         run: |
           ls -la
-          unzip -q GradeFlow-source.zip
+          unzip -o -q GradeFlow-source.zip
           ls -la GradeFlow
       - uses: actions/setup-java@v4
         with:
@@ -27,4 +27,5 @@ jobs:
         with:
           name: GradeFlow-apk
           path: GradeFlow/app/build/outputs/apk/debug/*.apk
+
 
